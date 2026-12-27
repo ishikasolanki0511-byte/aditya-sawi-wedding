@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya &amp; Sawi — Wedding Invitation</title>
+
+  <!-- Open Graph Meta Tags for WhatsApp & Social Previews -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aditya &amp; Sawi — Wedding Invitation" />
+  <meta property="og:description" content="Join us in celebrating the wedding of Aditya Singh Rawal &amp; Sawi Lalit on 18th January 2027" />
+  <meta name="theme-color" content="#5A1822" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+SC:wght@400;500;600&family=Noto+Sans+Devanagari:wght@500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FDF8F2',
+            'ivory-dark': '#F5ECE0',
+            blush: '#F5DCE0',
+            'blush-deep': '#E8B4BC',
+            gold: '#C59B43',
+            'gold-dark': '#A67C24',
+            'gold-light': '#E6CA82',
+            maroon: '#5A1822',
+            'maroon-light': '#741F2D',
+          },
+          fontFamily: {
+            script: ['"Pinyon Script"', 'cursive'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            display: ['"Cormorant SC"', 'serif'],
+            sans: ['"Cormorant Garamond"', 'serif'],
+            hindi: ['"Noto Sans Devanagari"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ivory: #FDF8F2;
+      --blush: #F5DCE0;
+      --gold: #C59B43;
+      --maroon: #5A1822;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--maroon);
+      font-family: 'Cormorant Garamond', serif;
+      overflow-x: hidden;
+      background-image:
+        url('bg.svg'),
+        radial-gradient(circle at 12% 14%, rgba(245, 220, 224, 0.45) 0%, transparent 45%),
+        radial-gradient(circle at 88% 28%, rgba(230, 202, 130, 0.2) 0%, transparent 42%);
+    }
+
+    body.envelope-locked {
+      overflow: hidden;
+      height: 100vh;
+    }
+
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.65s ease 0.85s, visibility 0.65s ease 0.85s;
+    }
+    #envelope-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .envelope-panel {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background-color: #FAF3E8;
+      background-image:
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.72) 0%, rgba(241, 225, 202, 0.62) 100%),
+        repeating-linear-gradient(45deg, rgba(197, 155, 67, 0.035) 0px, rgba(197, 155, 67, 0.035) 2px, transparent 2px, transparent 10px);
+      transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .envelope-panel-left {
+      left: 0;
+      border-right: 1px solid rgba(197, 155, 67, 0.55);
+    }
+    .envelope-panel-right {
+      right: 0;
+      border-left: 1px solid rgba(197, 155, 67, 0.55);
+    }
+    #envelope-overlay.opened .envelope-panel-left {
+      transform: translateX(-105%);
+    }
+    #envelope-overlay.opened .envelope-panel-right {
+      transform: translateX(105%);
+    }
+
+    .envelope-content {
+      position: relative;
+      z-index: 10;
+      transition: transform 0.5s ease, opacity 0.45s ease;
+    }
+    #envelope-overlay.opened .envelope-content {
+      transform: scale(1.2);
+      opacity: 0;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 28%, #912C3B 0%, #6A1825 48%, #430D16 100%);
+      border: 3px solid rgba(230, 202, 130, 0.55);
+      box-shadow:
+        0 14px 32px rgba(45, 10, 16, 0.45),
+        inset 0 4px 10px rgba(255, 220, 225, 0.25),
+        inset 0 -6px 14px rgba(28, 4, 8, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .wax-seal-btn:hover { transform: scale(1.06); }
+    .wax-seal-btn:active { transform: scale(0.95); }
+    .wax-seal-inner {
+      width: 82%;
+      height: 82%;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(230, 202, 130, 0.65);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @keyframes sealPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(1.38); opacity: 0; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .seal-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid rgba(197, 155, 67, 0.7);
+      animation: sealPulse 2.2s infinite ease-out;
+      pointer-events: none;
+    }
+
+    .royal-frame {
+      border: 1px solid rgba(197, 155, 67, 0.48);
+      box-shadow:
+        0 0 0 6px #FDF8F2,
+        0 0 0 7px rgba(197, 155, 67, 0.35),
+        0 20px 55px rgba(90, 24, 34, 0.09);
+    }
+
+    .corner-ornament {
+      position: absolute;
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #A67C24 0%, #E6CA82 42%, #C59B43 72%, #865E0E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    #petals-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    .scratch-container {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 185px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 12px 32px rgba(90, 24, 34, 0.14);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      z-index: 10;
+      transition: opacity 0.6s ease;
+    }
+    #scratch-canvas:active { cursor: grabbing; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-backdrop {
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    .modal-card {
+      animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .float-slow { animation: gentleFloat 4.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="antialiased envelope-locked selection:bg-blush selection:text-maroon">
+
+  <!-- WAX-SEAL ENVELOPE OPENING SCREEN -->
+  <div id="envelope-overlay" role="dialog" aria-label="Open Wedding Invitation">
+    <div class="envelope-panel envelope-panel-left">
+      <div class="absolute inset-4 border border-gold/50 pointer-events-none"></div>
+      <div class="absolute inset-6 border border-dashed border-gold/35 pointer-events-none"></div>
+    </div>
+    <div class="envelope-panel envelope-panel-right">
+      <div class="absolute inset-4 border border-gold/50 pointer-events-none"></div>
+      <div class="absolute inset-6 border border-dashed border-gold/35 pointer-events-none"></div>
+    </div>
+
+    <div class="envelope-content text-center px-6 flex flex-col items-center">
+      <p class="font-hindi text-xs sm:text-sm text-gold-dark font-medium tracking-wider mb-3">॥ श्री गणेशाय नमः ॥</p>
+      <p class="font-display text-xs uppercase tracking-[0.28em] text-maroon/75 mb-2">Wedding Invitation</p>
+      <h1 class="font-script text-6xl sm:text-7xl text-maroon drop-shadow-sm mb-8">
+        Aditya &amp; Sawi
+      </h1>
+
+      <button
+        id="open-seal-btn"
+        type="button"
+        aria-label="Tap the seal to open the wedding invitation"
+        class="wax-seal-btn focus:outline-none"
+      >
+        <span class="seal-ring"></span>
+        <span class="wax-seal-inner">
+          <span class="font-script text-4xl tracking-normal text-gold-light select-none pr-1">AS</span>
+        </span>
+      </button>
+
+      <p class="mt-7 font-serif italic text-lg sm:text-xl text-maroon tracking-wide">
+        Tap the seal to open
+      </p>
+      <p class="font-display text-xs tracking-[0.22em] text-gold-dark mt-1">
+        18th January 2027
+      </p>
+    </div>
+  </div>
+
+  <!-- Ambient Falling Petals & Confetti -->
+  <canvas id="petals-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Invitation Column (Each page is its own full-bleed framed card) -->
+  <main class="relative z-10 max-w-lg mx-auto py-0 sm:py-6 flex flex-col gap-0">
+
+    <!-- PAGE 1: FLORAL GARLAND & GANESH INVOCATION -->
+    <section class="relative min-h-[100svh] flex flex-col items-center justify-between text-center bg-gradient-to-b from-[#F5E8D8] via-[#EEDAC5] to-[#E6CEB4] p-4 sm:p-5 shadow-lg reveal visible">
+      <!-- Outer & Inner Gold Border Frame (stops cleanly at bottom of Page 1) -->
+      <div class="absolute inset-3 sm:inset-4 border border-gold/55 rounded-2xl pointer-events-none"></div>
+      <div class="absolute inset-[18px] sm:inset-[22px] border border-gold/40 rounded-xl pointer-events-none"></div>
+
+      <!-- Top Flower Band / Garland -->
+      <img
+        src="download-garland"
+        alt="Floral Garland"
+        class="relative z-10 w-full max-w-sm mx-auto h-auto object-contain pt-2 block"
+      />
+
+      <!-- Center Ganesh Ji + Shloka -->
+      <div class="relative z-10 my-auto py-6 flex flex-col items-center px-3">
+        <div class="inline-flex flex-col items-center justify-center mb-5 float-slow">
+          <img
+            src="download.webp"
+            alt="Shri Ganesh Ji"
+            class="w-44 sm:w-52 h-auto object-contain mx-auto block"
+          />
+        </div>
+
+        <p class="font-hindi text-base sm:text-lg text-maroon-light leading-relaxed max-w-sm mx-auto font-medium">
+          विघ्न हरण मंगल करण, श्री गणनायक धाम।<br />
+          प्रथम निमंत्रण आपको, पूरण हो सब काम॥
+        </p>
+
+        <!-- Delicate Ornamental Divider -->
+        <svg class="w-40 h-6 mx-auto mt-5 text-gold/80" viewBox="0 0 180 24" fill="none" aria-hidden="true">
+          <path d="M10 12 H65 Q78 2 90 12 Q102 22 115 12 H170" stroke="currentColor" stroke-width="1.2"/>
+          <circle cx="90" cy="12" r="3" fill="currentColor"/>
+          <circle cx="65" cy="12" r="1.5" fill="currentColor"/>
+          <circle cx="115" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <!-- Scroll Down sitting on the bottom border line -->
+      <a href="#hero-invite" class="relative z-10 -mb-1 pb-2 px-4 bg-[#E6CEB4] font-display text-[11px] tracking-[0.32em] text-maroon/80 hover:text-maroon transition uppercase">
+        Scroll Down
+      </a>
+    </section>
+
+    <!-- PAGE 2: PALACE ARCH HERO (STARTS FLUSH RIGHT BELOW PAGE 1) -->
+    <section
+      id="hero-invite"
+      class="relative w-full aspect-[9/16] max-h-[840px] overflow-hidden shadow-xl reveal"
+      style="background-image: url('garden'); background-size: cover; background-position: center;"
+    >
+      <!-- Soft top-center glow for crisp text readability below the chandelier -->
+      <div class="absolute inset-0 bg-gradient-to-b from-ivory/10 via-ivory/40 to-transparent pointer-events-none"></div>
+
+      <!-- Overlay Text Inside the Arch -->
+      <div class="relative z-10 flex flex-col items-center text-center pt-[28%] sm:pt-[27%] px-4">
+        <span class="font-hindi text-2xl sm:text-3xl text-gold-dark leading-none mb-2">ॐ</span>
+        <p class="font-display text-[11px] sm:text-xs tracking-[0.28em] text-maroon/90 font-semibold">
+          Wedding Celebrations
+        </p>
+        <p class="font-display text-xs sm:text-sm tracking-[0.22em] text-maroon font-semibold mt-0.5 mb-2">
+          18th January 2027
+        </p>
+
+        <h2 class="font-script text-5xl sm:text-6xl text-maroon leading-none drop-shadow-sm my-1">
+          Aditya &amp; Sawi
+        </h2>
+
+        <svg class="w-28 h-4 mx-auto my-2 text-gold-dark/80" viewBox="0 0 140 16" fill="none" aria-hidden="true">
+          <path d="M8 8 H52 Q61 2 70 8 Q79 14 88 8 H132" stroke="currentColor" stroke-width="1"/>
+          <circle cx="70" cy="8" r="2" fill="currentColor"/>
+        </svg>
+
+        <p class="font-serif italic text-sm sm:text-base text-maroon">
+          invite you to celebrate their wedding
+        </p>
+      </div>
+
+      <!-- Couple Cutout Standing at Bottom Center -->
+      <img
+        src="Bride-and-groom.png"
+        alt="Aditya and Sawi"
+        class="absolute bottom-[4%] left-1/2 -translate-x-1/2 w-[58%] sm:w-[52%] max-w-[300px] h-auto object-contain z-10 pointer-events-none drop-shadow-md"
+      />
+
+      <!-- Subtle Bottom Cue -->
+      <div class="absolute bottom-2 inset-x-0 text-center z-20 pointer-events-none">
+        <span class="font-display text-[10px] tracking-[0.3em] text-maroon/80">Scroll Down</span>
+      </div>
+    </section>
+
+    <!-- REMAINING INVITATION CONTENT IN IVORY & GOLD CARD -->
+    <div class="royal-frame relative bg-ivory/95 px-5 sm:px-9 py-10 overflow-hidden">
+
+      <!-- Corner Ornaments -->
+      <svg class="corner-ornament corner-tl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 58V14C2 7.37 7.37 2 14 2H58" stroke="#C59B43" stroke-width="2" />
+        <path d="M9 48V18C9 13.03 13.03 9 18 9H48" stroke="#C59B43" stroke-width="1" stroke-dasharray="2 3" />
+        <circle cx="14" cy="14" r="3.5" fill="#C59B43" />
+      </svg>
+      <svg class="corner-ornament corner-tr" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 58V14C2 7.37 7.37 2 14 2H58" stroke="#C59B43" stroke-width="2" />
+        <path d="M9 48V18C9 13.03 13.03 9 18 9H48" stroke="#C59B43" stroke-width="1" stroke-dasharray="2 3" />
+        <circle cx="14" cy="14" r="3.5" fill="#C59B43" />
+      </svg>
+      <svg class="corner-ornament corner-bl" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 58V14C2 7.37 7.37 2 14 2H58" stroke="#C59B43" stroke-width="2" />
+        <path d="M9 48V18C9 13.03 13.03 9 18 9H48" stroke="#C59B43" stroke-width="1" stroke-dasharray="2 3" />
+        <circle cx="14" cy="14" r="3.5" fill="#C59B43" />
+      </svg>
+      <svg class="corner-ornament corner-br" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M2 58V14C2 7.37 7.37 2 14 2H58" stroke="#C59B43" stroke-width="2" />
+        <path d="M9 48V18C9 13.03 13.03 9 18 9H48" stroke="#C59B43" stroke-width="1" stroke-dasharray="2 3" />
+        <circle cx="14" cy="14" r="3.5" fill="#C59B43" />
+      </svg>
+
+      <!-- 3. PARENTS' BLESSING & FAMILY SECTION -->
+      <section class="text-center py-6 reveal">
+        <p class="font-serif italic text-xl text-gold-dark mb-2">Namaste</p>
+        <h2 class="font-script text-6xl text-maroon leading-tight">Aditya</h2>
+        <span class="font-script text-3xl text-gold-dark block my-1">&amp;</span>
+        <h2 class="font-script text-6xl text-maroon leading-tight mb-6">Sawi</h2>
+
+        <p class="font-serif italic text-lg text-maroon-light">Aditya Singh Rawal, son of</p>
+        <h3 class="font-display text-xl sm:text-2xl font-semibold text-maroon tracking-wide mt-1">
+          Laxman Singh Rawal &amp; Anupama Rawal
+        </h3>
+        <p class="font-serif text-base text-maroon/75 mt-1 mb-5">Aya Nagar, New Delhi</p>
+
+        <p class="font-serif italic text-lg text-maroon-light">weds</p>
+        <h3 class="font-display text-xl sm:text-2xl font-semibold text-maroon tracking-wide mt-1 mb-5">
+          Sawi Lalit
+        </h3>
+
+        <p class="font-serif italic text-lg sm:text-xl text-maroon-light max-w-md mx-auto leading-relaxed">
+          warmly invite you to celebrate the day they become one, surrounded by the people they love most.
+        </p>
+      </section>
+
+      <!-- Divider -->
+      <div class="flex items-center justify-center gap-3 my-6 opacity-80">
+        <span class="h-px flex-1 bg-gradient-to-r from-transparent via-gold/60 to-gold"></span>
+        <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"/></svg>
+        <span class="h-px flex-1 bg-gradient-to-l from-transparent via-gold/60 to-gold"></span>
+      </div>
+
+      <!-- 4. SCRATCH-TO-REVEAL DATE CARD & COUNTDOWN -->
+      <section class="py-6 text-center reveal" id="save-the-date">
+        <p class="font-serif italic text-base text-maroon-light mb-4">Scratch a little to reveal the date</p>
+
+        <div class="scratch-container" id="scratch-box">
+          <div class="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-maroon via-maroon-light to-maroon text-ivory p-4">
+            <span class="font-display text-xs tracking-[0.22em] text-gold-light mb-1">Monday</span>
+            <p class="font-display text-3xl sm:text-4xl font-semibold text-gold-light tracking-wide">
+              18th Jan 2027
+            </p>
+            <div class="mt-2 font-serif italic text-sm sm:text-base text-blush tracking-wide">
+              Welcome of Barat · 07:00 PM
+            </div>
+          </div>
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <div class="mt-4 flex flex-col items-center gap-2">
+          <button
+            id="reveal-date-btn"
+            type="button"
+            class="font-serif italic text-sm tracking-wider underline text-gold-dark hover:text-maroon transition"
+          >
+            or tap to reveal
+          </button>
+          <button
+            id="pop-again-btn"
+            type="button"
+            class="hidden font-display text-xs font-semibold tracking-wider px-4 py-1.5 rounded-full bg-blush/75 text-maroon border border-gold/50 hover:bg-blush transition"
+          >
+            Pop it again 🎉
+          </button>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="mt-10">
+          <p class="font-serif italic text-lg text-maroon-light mb-4">Counting down to 18th January 2027</p>
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+            <div class="bg-gradient-to-b from-white to-ivory-dark border border-gold/60 rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="cd-days" class="block font-display text-2xl sm:text-3xl font-semibold text-maroon">00</span>
+              <span class="block font-display text-[10px] sm:text-xs tracking-widest text-gold-dark mt-1">Days</span>
+            </div>
+            <div class="bg-gradient-to-b from-white to-ivory-dark border border-gold/60 rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="cd-hours" class="block font-display text-2xl sm:text-3xl font-semibold text-maroon">00</span>
+              <span class="block font-display text-[10px] sm:text-xs tracking-widest text-gold-dark mt-1">Hours</span>
+            </div>
+            <div class="bg-gradient-to-b from-white to-ivory-dark border border-gold/60 rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="cd-minutes" class="block font-display text-2xl sm:text-3xl font-semibold text-maroon">00</span>
+              <span class="block font-display text-[10px] sm:text-xs tracking-widest text-gold-dark mt-1">Minutes</span>
+            </div>
+            <div class="bg-gradient-to-b from-white to-ivory-dark border border-gold/60 rounded-2xl py-3.5 px-2 shadow-sm">
+              <span id="cd-seconds" class="block font-display text-2xl sm:text-3xl font-semibold text-maroon">00</span>
+              <span class="block font-display text-[10px] sm:text-xs tracking-widest text-gold-dark mt-1">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EVENTS SCHEDULE CARDS -->
+      <section class="py-10 reveal" id="events">
+        <div class="text-center mb-8">
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-maroon tracking-wide">Events Schedule</h2>
+          <p class="font-serif italic text-lg text-gold-dark mt-1">Monday, 18th Jan 2027</p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Event 1: Haldi & Mehndi -->
+          <article class="rounded-2xl overflow-hidden shadow-xl border border-gold/50 bg-gradient-to-b from-maroon-light to-maroon text-ivory text-center">
+            <div class="w-full bg-[#FDF5EC] overflow-hidden">
+              <img
+                src="download (1).jfif"
+                alt="Haldi and Mehndi Artwork"
+                class="w-full h-auto max-h-[420px] object-contain mx-auto block"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">Haldi &amp; Mehndi</h3>
+              <p class="font-serif text-base text-blush/90 italic mb-4">Colors of turmeric, henna, laughter &amp; blessings</p>
+              <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
+                <p>18th Jan 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">Haldi: 11:00 am &nbsp;·&nbsp; Mehndi: 07:00 pm</p>
+              </div>
+              <p class="font-serif text-sm text-blush mb-5">House No. 256(A), G-Block, Aya Nagar</p>
+              <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-6 py-2.5 rounded-full border border-gold-light text-ivory hover:bg-gold hover:text-maroon transition">
+                View Location
+              </a>
+            </div>
+          </article>
+
+          <!-- Event 2: Sehrabandi & Gudchadi -->
+          <article class="rounded-2xl overflow-hidden shadow-xl border border-gold/50 bg-gradient-to-b from-maroon-light to-maroon text-ivory text-center">
+            <div class="w-full bg-white overflow-hidden">
+              <img
+                src="Baraat Caricature Png.jfif"
+                alt="Sehrabandi and Gudchadi Artwork"
+                class="w-full h-auto max-h-[420px] object-contain mx-auto bg-white block"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">Sehrabandi &amp; Gudchadi</h3>
+              <p class="font-serif text-base text-blush/90 italic mb-4">The groom is adorned with the sehra and mounts the ghodi</p>
+              <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
+                <p>18th Jan 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">02:00 pm</p>
+              </div>
+              <p class="font-serif text-sm text-blush mb-5">House No. 256(A), G-Block, Aya Nagar</p>
+              <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-6 py-2.5 rounded-full border border-gold-light text-ivory hover:bg-gold hover:text-maroon transition">
+                View Location
+              </a>
+            </div>
+          </article>
+
+          <!-- Event 3: Departure of Barat -->
+          <article class="rounded-2xl overflow-hidden shadow-xl border border-gold/50 bg-gradient-to-b from-maroon-light to-maroon text-ivory text-center">
+            <div class="w-full bg-[#101C36] overflow-hidden">
+              <img
+                src="barat scene wedding invitation.jfif"
+                alt="Departure of Barat Procession Artwork"
+                class="w-full h-auto max-h-[420px] object-contain mx-auto block"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">Departure of Barat</h3>
+              <p class="font-serif text-base text-blush/90 italic mb-4">The baraat sets off with music, dance and joy</p>
+              <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
+                <p>18th Jan 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">03:00 pm</p>
+              </div>
+              <p class="font-serif text-sm text-blush mb-5">House No. 256(A), G-Block, Aya Nagar</p>
+              <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-6 py-2.5 rounded-full border border-gold-light text-ivory hover:bg-gold hover:text-maroon transition">
+                View Location
+              </a>
+            </div>
+          </article>
+
+          <!-- Event 4: Wedding Ceremony (Shadi) -->
+          <article class="rounded-2xl overflow-hidden shadow-2xl border-2 border-gold bg-gradient-to-b from-[#6B1926] to-[#460F17] text-ivory text-center">
+            <div class="w-full bg-[#FDF5EC] overflow-hidden">
+              <img
+                src="Hindu Wedding Invitation Card Design for Elegant Celebrations.jfif"
+                alt="Wedding Ceremony Artwork"
+                class="w-full h-auto max-h-[420px] object-contain mx-auto block"
+              />
+            </div>
+            <div class="p-7">
+              <span class="inline-block font-display text-[11px] tracking-[0.25em] px-3 py-1 rounded-full bg-gold/25 text-gold-light border border-gold/50 mb-3">Main Event</span>
+              <h3 class="font-display text-3xl font-semibold text-gold-light tracking-wide mb-1">Wedding Ceremony</h3>
+              <p class="font-serif text-base text-blush/90 italic mb-4">Join us as Aditya and Sawi begin their life together</p>
+              <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
+                <p>18th Jan 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">Welcome of Barat: 07:00 pm &nbsp;·&nbsp; Dinner: 08:00 pm</p>
+              </div>
+              <p class="font-serif text-base font-medium text-blush mb-5">Celebration Star Banquets, Wazirpur</p>
+              <a href="https://maps.app.goo.gl/GQm2X3yU5fm7n8Xr6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-7 py-3 rounded-full bg-gradient-to-r from-gold-light to-gold text-maroon hover:brightness-105 transition shadow-md">
+                View Location
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. LOCATION SUMMARY -->
+      <section class="py-8 reveal">
+        <div class="text-center mb-6">
+          <h2 class="font-display text-3xl font-semibold text-maroon tracking-wide">Location</h2>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div class="bg-white/85 rounded-2xl border border-gold/50 p-5 text-center shadow-sm">
+            <h3 class="font-display text-xl font-semibold text-maroon mb-1">Aya Nagar Residence</h3>
+            <p class="font-serif italic text-sm text-maroon/75 mb-3">Haldi, Mehndi, Sehrabandi &amp; Barat Departure</p>
+            <p class="font-serif text-sm font-medium text-maroon mb-4">House No. 256(A), G-Block, Aya Nagar</p>
+            <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-block font-display text-xs font-semibold tracking-widest px-5 py-2 rounded-full bg-maroon text-ivory hover:bg-maroon-light transition">
+              View Location
+            </a>
+          </div>
+
+          <div class="bg-white/85 rounded-2xl border border-gold/50 p-5 text-center shadow-sm">
+            <h3 class="font-display text-xl font-semibold text-maroon mb-1">Celebration Star Banquets</h3>
+            <p class="font-serif italic text-sm text-maroon/75 mb-3">Wedding Ceremony &amp; Dinner</p>
+            <p class="font-serif text-sm font-medium text-maroon mb-4">Wazirpur, New Delhi</p>
+            <a href="https://maps.app.goo.gl/GQm2X3yU5fm7n8Xr6" target="_blank" rel="noopener noreferrer" class="inline-block font-display text-xs font-semibold tracking-widest px-5 py-2 rounded-full bg-maroon text-ivory hover:bg-maroon-light transition">
+              View Location
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. GOLDEN PAVILION RSVP SEAL -->
+      <section class="py-8 text-center reveal">
+        <img
+          src="mahal"
+          alt="Golden Pavilion"
+          class="w-40 sm:w-48 h-auto mx-auto mb-3 object-contain block"
+        />
+
+        <h2 class="font-display text-3xl text-maroon tracking-wide mb-1">Confirm Your Attendance</h2>
+        <p class="font-serif italic text-base text-maroon-light mb-6">Kindly reply at your earliest</p>
+
+        <button
+          type="button"
+          onclick="openRsvpModal()"
+          class="wax-seal-btn mx-auto"
+          aria-label="Tap the RSVP seal to reply"
+        >
+          <span class="seal-ring"></span>
+          <span class="wax-seal-inner">
+            <span class="font-display text-base font-semibold tracking-[0.22em] text-gold-light">RSVP</span>
+          </span>
+        </button>
+        <p class="font-serif italic text-sm text-maroon/75 mt-3">Tap the seal to reply</p>
+      </section>
+
+      <!-- 8. FAMILY / WARM REGARDS FOOTER -->
+      <footer class="pt-8 pb-2 text-center border-t border-gold/40 reveal">
+        <p class="font-serif italic text-2xl text-maroon mb-1">With Love</p>
+        <p class="font-display text-xs tracking-[0.25em] text-gold-dark font-semibold mb-2">Groom's Side</p>
+        <h3 class="font-display text-2xl font-semibold text-maroon mb-4">Rawal Family</h3>
+
+        <p class="font-serif text-sm text-maroon/75 mb-6">
+          R.S.V.P. Rawal Family · 98180 76003<br />
+          With best compliments from: Relatives &amp; Friends
+        </p>
+
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full border border-gold/60 bg-ivory mb-2 shadow-sm">
+          <span class="font-script text-4xl gold-gradient-text tracking-normal leading-none pr-1">AS</span>
+        </div>
+        <p class="font-script text-3xl text-maroon">Aditya &amp; Sawi</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- RSVP MODAL -->
+  <div
+    id="rsvp-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-maroon/60 modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="rsvp-modal-title"
+  >
+    <div class="modal-card relative w-full max-w-md bg-ivory rounded-2xl border-2 border-gold shadow-2xl p-6 sm:p-7">
+      <button
+        type="button"
+        onclick="closeRsvpModal()"
+        aria-label="Close RSVP modal"
+        class="absolute top-4 right-4 w-8 h-8 rounded-full bg-blush/60 text-maroon hover:bg-blush flex items-center justify-center font-bold transition"
+      >
+        &times;
+      </button>
+
+      <div class="text-center mb-5">
+        <h3 id="rsvp-modal-title" class="font-display text-3xl font-semibold text-maroon">Kindly Reply</h3>
+        <p class="font-serif italic text-sm text-maroon/75 mt-1">We would be honoured to celebrate with you.</p>
+      </div>
+
+      <form id="rsvp-form" class="space-y-4">
+        <div>
+          <label for="guest-name" class="block font-display text-xs font-medium text-maroon mb-1">Your Name</label>
+          <input
+            id="guest-name"
+            type="text"
+            required
+            placeholder="e.g., Sharma Family"
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/50 text-base text-maroon focus:outline-none focus:ring-2 focus:ring-gold"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="guest-status" class="block font-display text-xs font-medium text-maroon mb-1">Attending?</label>
+            <select
+              id="guest-status"
+              class="w-full px-3 py-2.5 rounded-xl bg-white border border-gold/50 text-base text-maroon focus:outline-none focus:ring-2 focus:ring-gold"
+            >
+              <option value="Accept with pleasure">Accept with pleasure</option>
+              <option value="Decline with regret">Decline with regret</option>
+            </select>
+          </div>
+          <div>
+            <label for="guest-count" class="block font-display text-xs font-medium text-maroon mb-1">Guests</label>
+            <input
+              id="guest-count"
+              type="number"
+              min="1"
+              max="20"
+              value="2"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/50 text-base text-maroon focus:outline-none focus:ring-2 focus:ring-gold"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="guest-wishes" class="block font-display text-xs font-medium text-maroon mb-1">Message (Optional)</label>
+          <textarea
+            id="guest-wishes"
+            rows="3"
+            placeholder="Send your blessings..."
+            class="w-full px-4 py-2.5 rounded-xl bg-white border border-gold/50 text-base text-maroon focus:outline-none focus:ring-2 focus:ring-gold resize-none"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button
+            type="submit"
+            class="flex-1 py-3 rounded-full bg-maroon text-ivory font-display text-xs font-semibold tracking-widest border border-gold hover:bg-maroon-light transition shadow-md"
+          >
+            Send on WhatsApp
+          </button>
+          <button
+            type="button"
+            id="copy-rsvp-btn"
+            class="px-5 py-3 rounded-full bg-blush/70 text-maroon font-display text-xs font-semibold tracking-widest border border-gold/60 hover:bg-blush transition"
+          >
+            Copy Message
+          </button>
+        </div>
+        <p id="rsvp-feedback" class="font-serif text-xs text-center italic text-maroon/70 min-h-[16px]">
+          Your reply will open in WhatsApp — just tap Send there.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Envelope Opening Screen
+    (function initEnvelope() {
+      const overlay = document.getElementById('envelope-overlay');
+      const openBtn = document.getElementById('open-seal-btn');
+      if (!overlay || !openBtn) return;
+      openBtn.addEventListener('click', () => {
+        overlay.classList.add('opened');
+        document.body.classList.remove('envelope-locked');
+        fireConfetti();
+      });
+    })();
+
+    // Falling Petals Canvas
+    (function initPetals() {
+      const canvas = document.getElementById('petals-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+      const colors = ['#F5DCE0', '#E8B4BC', '#F2C6CD', '#FBE8EB', '#E6CA82'];
+      const petals = Array.from({ length: 24 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: 5 + Math.random() * 6,
+        speedY: 0.6 + Math.random() * 1.0,
+        speedX: -0.4 + Math.random() * 0.8,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.03,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        opacity: 0.45 + Math.random() * 0.35
+      }));
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        petals.forEach((p) => {
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.y * 0.015) * 0.35;
+          p.angle += p.spin;
+          if (p.y > height + 20) {
+            p.y = -20;
+            p.x = Math.random() * width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.globalAlpha = p.opacity;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.58, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
+    // Confetti Burst
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#C59B43', '#E6CA82', '#5A1822', '#E8B4BC', '#F5DCE0'];
+      const particles = Array.from({ length: 100 }, () => ({
+        x: canvas.width / 2,
+        y: canvas.height * 0.45,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.9) * 14,
+        size: 4 + Math.random() * 5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rotation: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 12,
+        gravity: 0.28,
+        life: 1
+      }));
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let alive = false;
+        particles.forEach((pt) => {
+          if (pt.life <= 0) return;
+          alive = true;
+          pt.x += pt.vx;
+          pt.y += pt.vy;
+          pt.vy += pt.gravity;
+          pt.rotation += pt.rotSpeed;
+          pt.life -= 0.012;
+          ctx.save();
+          ctx.translate(pt.x, pt.y);
+          ctx.rotate((pt.rotation * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, pt.life);
+          ctx.fillStyle = pt.color;
+          ctx.fillRect(-pt.size / 2, -pt.size / 2, pt.size, pt.size * 0.7);
+          ctx.restore();
+        });
+        if (alive) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    // Scratch Card
+    (function initScratchCard() {
+      const box = document.getElementById('scratch-box');
+      const canvas = document.getElementById('scratch-canvas');
+      const revealBtn = document.getElementById('reveal-date-btn');
+      const popAgainBtn = document.getElementById('pop-again-btn');
+      if (!box || !canvas) return;
+
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      let drawing = false;
+      let revealed = false;
+
+      function setupFoil() {
+        const rect = box.getBoundingClientRect();
+        canvas.width = rect.width || 340;
+        canvas.height = rect.height || 185;
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#A67C24');
+        grad.addColorStop(0.35, '#E6CA82');
+        grad.addColorStop(0.7, '#C59B43');
+        grad.addColorStop(1, '#8F6715');
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = 'rgba(90, 24, 34, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(10, 10, canvas.width - 20, canvas.height - 20);
+        ctx.fillStyle = '#5A1822';
+        ctx.textAlign = 'center';
+        ctx.font = '600 20px "Cormorant SC", serif';
+        ctx.fillText('Scratch Here', canvas.width / 2, canvas.height / 2 - 2);
+        ctx.font = 'italic 400 15px "Cormorant Garamond", serif';
+        ctx.fillText('a little is enough', canvas.width / 2, canvas.height / 2 + 20);
+      }
+      setupFoil();
+
+      function coords(e) {
+        const rect = canvas.getBoundingClientRect();
+        const cx = e.touches ? e.touches[0].clientX : e.clientX;
+        const cy = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (cx - rect.left) * (canvas.width / rect.width),
+          y: (cy - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function scratch(x, y) {
+        if (revealed) return;
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(x, y, 26, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      function checkReveal() {
+        if (revealed) return;
+        const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let cleared = 0;
+        for (let i = 3; i < data.length; i += 64) {
+          if (data[i] < 128) cleared++;
+        }
+        if ((cleared / (data.length / 256)) * 100 >= 40) completeReveal();
+      }
+
+      function completeReveal() {
+        if (revealed) return;
+        revealed = true;
+        canvas.style.opacity = '0';
+        setTimeout(() => { canvas.style.pointerEvents = 'none'; }, 600);
+        if (revealBtn) revealBtn.classList.add('hidden');
+        if (popAgainBtn) popAgainBtn.classList.remove('hidden');
+        fireConfetti();
+      }
+
+      canvas.addEventListener('mousedown', (e) => { drawing = true; const p = coords(e); scratch(p.x, p.y); });
+      window.addEventListener('mouseup', () => { if (drawing) { drawing = false; checkReveal(); } });
+      canvas.addEventListener('mousemove', (e) => { if (!drawing) return; const p = coords(e); scratch(p.x, p.y); });
+      canvas.addEventListener('touchstart', (e) => { drawing = true; const p = coords(e); scratch(p.x, p.y); }, { passive: true });
+      canvas.addEventListener('touchend', () => { if (drawing) { drawing = false; checkReveal(); } });
+      canvas.addEventListener('touchmove', (e) => { if (!drawing) return; e.preventDefault(); const p = coords(e); scratch(p.x, p.y); }, { passive: false });
+
+      if (revealBtn) revealBtn.addEventListener('click', completeReveal);
+      if (popAgainBtn) popAgainBtn.addEventListener('click', fireConfetti);
+    })();
+
+    // Countdown Timer to 18th January 2027 (7:00 PM IST)
+    (function initCountdown() {
+      const target = new Date('2027-01-18T19:00:00+05:30').getTime();
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-minutes');
+      const sEl = document.getElementById('cd-seconds');
+      const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+      function update() {
+        const diff = target - Date.now();
+        if (diff <= 0) return;
+        dEl.textContent = pad(Math.floor(diff / 86400000));
+        hEl.textContent = pad(Math.floor((diff / 3600000) % 24));
+        mEl.textContent = pad(Math.floor((diff / 60000) % 60));
+        sEl.textContent = pad(Math.floor((diff / 1000) % 60));
+      }
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // Scroll Reveal
+    (function initReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach((el) => obs.observe(el));
+    })();
+
+    // RSVP Modal, WhatsApp & Copy Message
+    const rsvpModal = document.getElementById('rsvp-modal');
+    const rsvpForm = document.getElementById('rsvp-form');
+    const rsvpFeedback = document.getElementById('rsvp-feedback');
+
+    function openRsvpModal() {
+      rsvpModal.classList.remove('hidden');
+      rsvpModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeRsvpModal() {
+      rsvpModal.classList.add('hidden');
+      rsvpModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    rsvpModal.addEventListener('click', (e) => { if (e.target === rsvpModal) closeRsvpModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !rsvpModal.classList.contains('hidden')) closeRsvpModal(); });
+
+    function buildRsvpMessage() {
+      const name = (document.getElementById('guest-name').value || 'Guest').trim();
+      const status = document.getElementById('guest-status').value;
+      const guests = document.getElementById('guest-count').value;
+      const wishes = document.getElementById('guest-wishes').value.trim();
+      let msg = `Namaste Rawal Family!\n\nRSVP — Aditya & Sawi's Wedding (18th Jan 2027)\nName: ${name}\nStatus: ${status}\nGuests: ${guests}`;
+      if (wishes) msg += `\nMessage: ${wishes}`;
+      return msg;
+    }
+
+    rsvpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const whatsappNumber = '919818076003';
+      const msg = buildRsvpMessage();
+      window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      closeRsvpModal();
+      rsvpForm.reset();
+    });
+
+    document.getElementById('copy-rsvp-btn').addEventListener('click', () => {
+      const msg = buildRsvpMessage();
+      const helper = document.createElement('textarea');
+      helper.value = msg;
+      document.body.appendChild(helper);
+      helper.select();
+      try {
+        document.execCommand('copy');
+        rsvpFeedback.textContent = 'RSVP message copied to clipboard!';
+      } catch (_) {
+        rsvpFeedback.textContent = 'Could not copy automatically — please use Send on WhatsApp.';
+      }
+      document.body.removeChild(helper);
+    });
+  </script>
+</body>
+</html>
