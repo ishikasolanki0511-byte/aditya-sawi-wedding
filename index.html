@@ -265,6 +265,22 @@
 </head>
 <body class="antialiased envelope-locked selection:bg-blush selection:text-maroon">
 
+  <!-- Hidden Background Music (starts at 0:18 on loop when envelope opens) -->
+  <audio id="bg-music" src="music.mpeg" preload="auto" loop class="hidden"></audio>
+
+  <!-- TOP-RIGHT MUSIC TOGGLE -->
+  <div class="fixed top-4 right-4 z-50">
+    <button
+      id="top-music-toggle"
+      type="button"
+      aria-label="Toggle background music"
+      class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-maroon/95 text-gold-light border border-gold shadow-lg hover:bg-maroon-light transition active:scale-95 text-xs font-semibold tracking-wide font-display"
+    >
+      <span id="top-music-icon" class="text-sm leading-none">🔇</span>
+      <span id="top-music-label">Music Off</span>
+    </button>
+  </div>
+
   <!-- WAX-SEAL ENVELOPE OPENING SCREEN -->
   <div id="envelope-overlay" role="dialog" aria-label="Open Wedding Invitation">
     <div class="envelope-panel envelope-panel-left">
@@ -286,7 +302,7 @@
       <button
         id="open-seal-btn"
         type="button"
-        aria-label="Tap the seal to open the wedding invitation"
+        aria-label="Tap to open"
         class="wax-seal-btn focus:outline-none"
       >
         <span class="seal-ring"></span>
@@ -296,7 +312,7 @@
       </button>
 
       <p class="mt-7 font-serif italic text-lg sm:text-xl text-maroon tracking-wide">
-        Tap the seal to open
+        Tap to open
       </p>
       <p class="font-display text-xs tracking-[0.22em] text-gold-dark mt-1">
         18th January 2027
@@ -308,12 +324,12 @@
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- Main Invitation Column (Each page is its own full-bleed framed card) -->
+  <!-- Main Invitation Column -->
   <main class="relative z-10 max-w-lg mx-auto py-0 sm:py-6 flex flex-col gap-0">
 
     <!-- PAGE 1: FLORAL GARLAND & GANESH INVOCATION -->
     <section class="relative min-h-[100svh] flex flex-col items-center justify-between text-center bg-gradient-to-b from-[#F5E8D8] via-[#EEDAC5] to-[#E6CEB4] p-4 sm:p-5 shadow-lg reveal visible">
-      <!-- Outer & Inner Gold Border Frame (stops cleanly at bottom of Page 1) -->
+      <!-- Outer & Inner Gold Border Frame -->
       <div class="absolute inset-3 sm:inset-4 border border-gold/55 rounded-2xl pointer-events-none"></div>
       <div class="absolute inset-[18px] sm:inset-[22px] border border-gold/40 rounded-xl pointer-events-none"></div>
 
@@ -363,17 +379,11 @@
       <!-- Soft top-center glow for crisp text readability below the chandelier -->
       <div class="absolute inset-0 bg-gradient-to-b from-ivory/10 via-ivory/40 to-transparent pointer-events-none"></div>
 
-      <!-- Overlay Text Inside the Arch -->
-      <div class="relative z-10 flex flex-col items-center text-center pt-[28%] sm:pt-[27%] px-4">
+      <!-- Overlay Text Inside the Arch (centered in the open space below the chandelier) -->
+      <div class="relative z-10 flex flex-col items-center text-center pt-[46%] sm:pt-[44%] px-4">
         <span class="font-hindi text-2xl sm:text-3xl text-gold-dark leading-none mb-2">ॐ</span>
-        <p class="font-display text-[11px] sm:text-xs tracking-[0.28em] text-maroon/90 font-semibold">
-          Wedding Celebrations
-        </p>
-        <p class="font-display text-xs sm:text-sm tracking-[0.22em] text-maroon font-semibold mt-0.5 mb-2">
-          18th January 2027
-        </p>
 
-        <h2 class="font-script text-5xl sm:text-6xl text-maroon leading-none drop-shadow-sm my-1">
+        <h2 class="font-script text-4xl sm:text-5xl text-maroon leading-none drop-shadow-sm my-1">
           Aditya &amp; Sawi
         </h2>
 
@@ -427,20 +437,22 @@
 
       <!-- 3. PARENTS' BLESSING & FAMILY SECTION -->
       <section class="text-center py-6 reveal">
-        <p class="font-serif italic text-xl text-gold-dark mb-2">Namaste</p>
+        <!-- <p class="font-serif italic text-xl text-gold-dark mb-3">Namaste</p> -->
+
         <h2 class="font-script text-6xl text-maroon leading-tight">Aditya</h2>
-        <span class="font-script text-3xl text-gold-dark block my-1">&amp;</span>
-        <h2 class="font-script text-6xl text-maroon leading-tight mb-6">Sawi</h2>
-
-        <p class="font-serif italic text-lg text-maroon-light">Aditya Singh Rawal, son of</p>
-        <h3 class="font-display text-xl sm:text-2xl font-semibold text-maroon tracking-wide mt-1">
-          Laxman Singh Rawal &amp; Anupama Rawal
+        <p class="font-serif italic text-lg text-maroon-light mt-1">son of</p>
+        <h3 class="font-display text-xl sm:text-2xl font-semibold text-maroon tracking-wide mt-0.5 mb-5">
+          Anupama Rawal &amp;
+          <br >Laxman Singh Rawal
         </h3>
-        <p class="font-serif text-base text-maroon/75 mt-1 mb-5">Aya Nagar, New Delhi</p>
 
-        <p class="font-serif italic text-lg text-maroon-light">weds</p>
-        <h3 class="font-display text-xl sm:text-2xl font-semibold text-maroon tracking-wide mt-1 mb-5">
-          Sawi Lalit
+        <p class="font-serif italic text-xl text-gold-dark my-2">weds</p>
+
+        <h2 class="font-script text-6xl text-maroon leading-tight">Sawi</h2>
+        <p class="font-serif italic text-lg text-maroon-light mt-1">daughter of</p>
+        <h3 class="font-display text-xl sm:text-2xl font-semibold text-maroon tracking-wide mt-0.5 mb-6">
+          Suman Lalit &amp;
+          <br >Rakesh Kumar Lalit
         </h3>
 
         <p class="font-serif italic text-lg sm:text-xl text-maroon-light max-w-md mx-auto leading-relaxed">
@@ -465,9 +477,6 @@
             <p class="font-display text-3xl sm:text-4xl font-semibold text-gold-light tracking-wide">
               18th Jan 2027
             </p>
-            <div class="mt-2 font-serif italic text-sm sm:text-base text-blush tracking-wide">
-              Welcome of Barat · 07:00 PM
-            </div>
           </div>
           <canvas id="scratch-canvas"></canvas>
         </div>
@@ -517,50 +526,51 @@
       <section class="py-10 reveal" id="events">
         <div class="text-center mb-8">
           <h2 class="font-display text-3xl sm:text-4xl font-semibold text-maroon tracking-wide">Events Schedule</h2>
-          <p class="font-serif italic text-lg text-gold-dark mt-1">Monday, 18th Jan 2027</p>
         </div>
 
         <div class="space-y-8">
-          <!-- Event 1: Haldi & Mehndi -->
+          <!-- Event 1: Haldi and Mehendi -->
           <article class="rounded-2xl overflow-hidden shadow-xl border border-gold/50 bg-gradient-to-b from-maroon-light to-maroon text-ivory text-center">
             <div class="w-full bg-[#FDF5EC] overflow-hidden">
               <img
-                src="download (1).jfif"
-                alt="Haldi and Mehndi Artwork"
+                src="New haldi.jpeg"
+                alt="Haldi and Mehendi Artwork"
                 class="w-full h-auto max-h-[420px] object-contain mx-auto block"
               />
             </div>
             <div class="p-6">
-              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">Haldi &amp; Mehndi</h3>
-              <p class="font-serif text-base text-blush/90 italic mb-4">Colors of turmeric, henna, laughter &amp; blessings</p>
+              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">HALDI &amp; MEHENDI</h3>
+              <p class="font-serif text-base text-blush/90 italic mb-4">Colours of turmeric, henna, laughter and blessing</p>
               <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
-                <p>18th Jan 2027</p>
-                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">Haldi: 11:00 am &nbsp;·&nbsp; Mehndi: 07:00 pm</p>
+                <p>Saturday, 16th January 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">Haldi : 11:00 AM <br> &nbsp; Mehendi : 07:00 PM</p>
               </div>
-              <p class="font-serif text-sm text-blush mb-5">House No. 256(A), G-Block, Aya Nagar</p>
+              <p class="font-display text-[11px] tracking-[0.22em] text-gold-light/80 mb-0.5">VENUE</p>
+              <p class="font-serif text-base text-blush mb-5">Aya Nagar Residence</p>
               <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-6 py-2.5 rounded-full border border-gold-light text-ivory hover:bg-gold hover:text-maroon transition">
                 View Location
               </a>
             </div>
           </article>
 
-          <!-- Event 2: Sehrabandi & Gudchadi -->
+          <!-- Event 2: Sehrabandi & Ghudchadi -->
           <article class="rounded-2xl overflow-hidden shadow-xl border border-gold/50 bg-gradient-to-b from-maroon-light to-maroon text-ivory text-center">
             <div class="w-full bg-white overflow-hidden">
               <img
-                src="Baraat Caricature Png.jfif"
-                alt="Sehrabandi and Gudchadi Artwork"
+                src="Seherabandi new.jpeg"
+                alt="Sehrabandi and Ghudchadi Artwork"
                 class="w-full h-auto max-h-[420px] object-contain mx-auto bg-white block"
               />
             </div>
             <div class="p-6">
-              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">Sehrabandi &amp; Gudchadi</h3>
+              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">SEHRABANDI &amp; GHUDCHADI</h3>
               <p class="font-serif text-base text-blush/90 italic mb-4">The groom is adorned with the sehra and mounts the ghodi</p>
               <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
-                <p>18th Jan 2027</p>
-                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">02:00 pm</p>
+                <p>Monday, 18th January 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">01:00 PM</p>
               </div>
-              <p class="font-serif text-sm text-blush mb-5">House No. 256(A), G-Block, Aya Nagar</p>
+              <p class="font-display text-[11px] tracking-[0.22em] text-gold-light/80 mb-0.5">VENUE</p>
+              <p class="font-serif text-base text-blush mb-5">Aya Nagar Residence</p>
               <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-6 py-2.5 rounded-full border border-gold-light text-ivory hover:bg-gold hover:text-maroon transition">
                 View Location
               </a>
@@ -571,46 +581,66 @@
           <article class="rounded-2xl overflow-hidden shadow-xl border border-gold/50 bg-gradient-to-b from-maroon-light to-maroon text-ivory text-center">
             <div class="w-full bg-[#101C36] overflow-hidden">
               <img
-                src="barat scene wedding invitation.jfif"
+                src="New barat.jpeg"
                 alt="Departure of Barat Procession Artwork"
                 class="w-full h-auto max-h-[420px] object-contain mx-auto block"
               />
             </div>
             <div class="p-6">
-              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">Departure of Barat</h3>
+              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">DEPARTURE OF BARAT</h3>
               <p class="font-serif text-base text-blush/90 italic mb-4">The baraat sets off with music, dance and joy</p>
               <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
-                <p>18th Jan 2027</p>
-                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">03:00 pm</p>
+                <p>Monday, 18th January 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">03:00 PM</p>
               </div>
-              <p class="font-serif text-sm text-blush mb-5">House No. 256(A), G-Block, Aya Nagar</p>
+              <p class="font-display text-[11px] tracking-[0.22em] text-gold-light/80 mb-0.5">VENUE</p>
+              <p class="font-serif text-base text-blush mb-5">Aya Nagar Residence</p>
               <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-6 py-2.5 rounded-full border border-gold-light text-ivory hover:bg-gold hover:text-maroon transition">
                 View Location
               </a>
             </div>
           </article>
 
-          <!-- Event 4: Wedding Ceremony (Shadi) -->
+          <!-- Event 4: Wedding Ceremony -->
           <article class="rounded-2xl overflow-hidden shadow-2xl border-2 border-gold bg-gradient-to-b from-[#6B1926] to-[#460F17] text-ivory text-center">
             <div class="w-full bg-[#FDF5EC] overflow-hidden">
               <img
-                src="Hindu Wedding Invitation Card Design for Elegant Celebrations.jfif"
+                src="new wedding.jpeg"
                 alt="Wedding Ceremony Artwork"
                 class="w-full h-auto max-h-[420px] object-contain mx-auto block"
               />
             </div>
             <div class="p-7">
               <span class="inline-block font-display text-[11px] tracking-[0.25em] px-3 py-1 rounded-full bg-gold/25 text-gold-light border border-gold/50 mb-3">Main Event</span>
-              <h3 class="font-display text-3xl font-semibold text-gold-light tracking-wide mb-1">Wedding Ceremony</h3>
+              <h3 class="font-display text-3xl font-semibold text-gold-light tracking-wide mb-1">WEDDING CEREMONY</h3>
               <p class="font-serif text-base text-blush/90 italic mb-4">Join us as Aditya and Sawi begin their life together</p>
               <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-4">
-                <p>18th Jan 2027</p>
-                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">Welcome of Barat: 07:00 pm &nbsp;·&nbsp; Dinner: 08:00 pm</p>
+                <p>Monday, 18th January 2027</p>
+                <p class="font-serif text-ivory font-semibold text-base tracking-normal pt-1">Welcome of Barat : 07:00 PM <br> &nbsp;&nbsp; Dinner : 08:00 PM</p>
               </div>
+              <p class="font-display text-[11px] tracking-[0.22em] text-gold-light/80 mb-0.5">VENUE</p>
               <p class="font-serif text-base font-medium text-blush mb-5">Celebration Star Banquets, Wazirpur</p>
               <a href="https://maps.app.goo.gl/GQm2X3yU5fm7n8Xr6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 font-display text-xs font-semibold tracking-widest px-7 py-3 rounded-full bg-gradient-to-r from-gold-light to-gold text-maroon hover:brightness-105 transition shadow-md">
                 View Location
               </a>
+            </div>
+          </article>
+
+          <!-- Event 5: Doli -->
+          <article class="rounded-2xl overflow-hidden shadow-xl border border-gold/50 bg-gradient-to-b from-maroon-light to-maroon text-ivory text-center">
+            <div class="w-full bg-[#FDF5EC] overflow-hidden">
+              <img
+                src="doli.jpeg"
+                alt="Doli Artwork"
+                class="w-full h-auto max-h-[420px] object-contain mx-auto block"
+              />
+            </div>
+            <div class="p-6">
+              <h3 class="font-display text-2xl font-semibold text-gold-light tracking-wide mb-1">DOLI</h3>
+              <div class="space-y-1 font-display text-xs tracking-widest text-gold-light/90 mb-2">
+                <p>Monday, 19th January 2027</p>
+              </div>
+              <p class="font-serif text-base text-blush/90 italic">Taaron ki Chaain Mein</p>
             </div>
           </article>
         </div>
@@ -625,8 +655,7 @@
         <div class="grid sm:grid-cols-2 gap-4">
           <div class="bg-white/85 rounded-2xl border border-gold/50 p-5 text-center shadow-sm">
             <h3 class="font-display text-xl font-semibold text-maroon mb-1">Aya Nagar Residence</h3>
-            <p class="font-serif italic text-sm text-maroon/75 mb-3">Haldi, Mehndi, Sehrabandi &amp; Barat Departure</p>
-            <p class="font-serif text-sm font-medium text-maroon mb-4">House No. 256(A), G-Block, Aya Nagar</p>
+            <p class="font-serif italic text-sm text-maroon/75 mb-4">Haldi, Mehndi, Sehrabandi &amp; Barat Departure</p>
             <a href="https://maps.app.goo.gl/iGpRECmfD2WTc9Ju6" target="_blank" rel="noopener noreferrer" class="inline-block font-display text-xs font-semibold tracking-widest px-5 py-2 rounded-full bg-maroon text-ivory hover:bg-maroon-light transition">
               View Location
             </a>
@@ -634,8 +663,7 @@
 
           <div class="bg-white/85 rounded-2xl border border-gold/50 p-5 text-center shadow-sm">
             <h3 class="font-display text-xl font-semibold text-maroon mb-1">Celebration Star Banquets</h3>
-            <p class="font-serif italic text-sm text-maroon/75 mb-3">Wedding Ceremony &amp; Dinner</p>
-            <p class="font-serif text-sm font-medium text-maroon mb-4">Wazirpur, New Delhi</p>
+            <p class="font-serif italic text-sm text-maroon/75 mb-4">Wedding Ceremony &amp; Dinner</p> <br>
             <a href="https://maps.app.goo.gl/GQm2X3yU5fm7n8Xr6" target="_blank" rel="noopener noreferrer" class="inline-block font-display text-xs font-semibold tracking-widest px-5 py-2 rounded-full bg-maroon text-ivory hover:bg-maroon-light transition">
               View Location
             </a>
@@ -671,12 +699,12 @@
       <!-- 8. FAMILY / WARM REGARDS FOOTER -->
       <footer class="pt-8 pb-2 text-center border-t border-gold/40 reveal">
         <p class="font-serif italic text-2xl text-maroon mb-1">With Love</p>
-        <p class="font-display text-xs tracking-[0.25em] text-gold-dark font-semibold mb-2">Groom's Side</p>
-        <h3 class="font-display text-2xl font-semibold text-maroon mb-4">Rawal Family</h3>
+        <h3 class="font-display text-2xl font-semibold text-maroon tracking-wide mb-3">RAWAL FAMILY</h3>
 
-        <p class="font-serif text-sm text-maroon/75 mb-6">
-          R.S.V.P. Rawal Family · 98180 76003<br />
-          With best compliments from: Relatives &amp; Friends
+        <p class="font-serif text-base text-maroon/85 leading-relaxed mb-6">
+          R.S.V.P. Rawal Family<br />
+          9205608462<br /> 98527335393 <br /> 9818076003<br />
+          With best compliments from relatives and friends.
         </p>
 
         <div class="inline-flex items-center justify-center w-20 h-20 rounded-full border border-gold/60 bg-ivory mb-2 shadow-sm">
@@ -780,6 +808,59 @@
   </div>
 
   <script>
+    // Background Music (starts at 0:18 and loops from 0:18, with top-right toggle)
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggleBtn = document.getElementById('top-music-toggle');
+    const musicIcon = document.getElementById('top-music-icon');
+    const musicLabel = document.getElementById('top-music-label');
+    let hasStartedFrom18 = false;
+
+    function syncMusicUi() {
+      const isPlaying = bgMusic && !bgMusic.paused;
+      if (musicIcon) musicIcon.textContent = isPlaying ? '🎵' : '🔇';
+      if (musicLabel) musicLabel.textContent = isPlaying ? 'Music On' : 'Music Off';
+    }
+
+    function startBgMusic() {
+      if (!bgMusic) return;
+      const playMusic = () => {
+        if (!hasStartedFrom18) {
+          try {
+            bgMusic.currentTime = 18;
+          } catch (_) {}
+          hasStartedFrom18 = true;
+        }
+        bgMusic.play().then(syncMusicUi).catch(syncMusicUi);
+      };
+      if (bgMusic.readyState >= 1) {
+        playMusic();
+      } else {
+        bgMusic.addEventListener('loadedmetadata', playMusic, { once: true });
+        bgMusic.play().then(syncMusicUi).catch(syncMusicUi);
+      }
+    }
+
+    if (bgMusic) {
+      bgMusic.addEventListener('ended', () => {
+        bgMusic.currentTime = 18;
+        bgMusic.play().then(syncMusicUi).catch(syncMusicUi);
+      });
+      bgMusic.addEventListener('play', syncMusicUi);
+      bgMusic.addEventListener('pause', syncMusicUi);
+    }
+
+    if (musicToggleBtn) {
+      musicToggleBtn.addEventListener('click', () => {
+        if (!bgMusic) return;
+        if (bgMusic.paused) {
+          startBgMusic();
+        } else {
+          bgMusic.pause();
+          syncMusicUi();
+        }
+      });
+    }
+
     // Envelope Opening Screen
     (function initEnvelope() {
       const overlay = document.getElementById('envelope-overlay');
@@ -788,6 +869,7 @@
       openBtn.addEventListener('click', () => {
         overlay.classList.add('opened');
         document.body.classList.remove('envelope-locked');
+        startBgMusic();
         fireConfetti();
       });
     })();
